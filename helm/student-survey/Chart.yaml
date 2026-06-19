@@ -1,0 +1,9 @@
+# Yara Alsakbani - Chart.yaml
+# Helm chart metadata for the Student Survey application.
+
+apiVersion: v2
+name: student-survey
+description: A full-stack student campus survey application
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

@@ -1,0 +1,37 @@
+# Yara Alsakbani - templates/frontend-deployment.yaml
+# Kubernetes Deployment manifest for the React frontend service.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: survey-frontend
+  labels:
+    app: survey-frontend
+spec:
+  replicas: {{ .Values.frontend.replicas }}
+  selector:
+    matchLabels:
+      app: survey-frontend
+  template:
+    metadata:
+      labels:
+        app: survey-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: "{{ .Values.frontend.image.repository }}:{{ .Values.frontend.image.tag }}"
+          imagePullPolicy: {{ .Values.frontend.image.pullPolicy }}
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: survey-frontend-svc
+spec:
+  type: {{ .Values.frontend.service.type }}
+  selector:
+    app: survey-frontend
+  ports:
+    - port: 80
+      targetPort: 80

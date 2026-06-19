@@ -1,0 +1,40 @@
+# Yara Alsakbani - templates/backend-deployment.yaml
+# Kubernetes Deployment manifest for the FastAPI backend service.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: survey-backend
+  labels:
+    app: survey-backend
+spec:
+  replicas: {{ .Values.backend.replicas }}
+  selector:
+    matchLabels:
+      app: survey-backend
+  template:
+    metadata:
+      labels:
+        app: survey-backend
+    spec:
+      containers:
+        - name: backend
+          image: "{{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}"
+          imagePullPolicy: {{ .Values.backend.image.pullPolicy }}
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              value: "{{ .Values.backend.env.databaseUrl }}"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: survey-backend-svc
+spec:
+  type: {{ .Values.backend.service.type }}
+  selector:
+    app: survey-backend
+  ports:
+    - port: {{ .Values.backend.service.port }}
+      targetPort: 8000

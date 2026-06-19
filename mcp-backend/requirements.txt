@@ -1,0 +1,6 @@
+fastmcp
+fastapi
+sqlmodel
+pymysql
+python-dotenv
+uvicorn

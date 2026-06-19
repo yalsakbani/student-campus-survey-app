@@ -1,0 +1,227 @@
+/* Yara Alsakbani - App.css
+   Styles for the GMU Student Campus Survey application 
+*/
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f4f8;
+  color: #333;
+}
+
+h1, h2, h3, legend {
+  font-family: 'Merriweather', Georgia, serif;
+}
+
+/* Navbar */
+.navbar {
+  background: #006633;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  border-bottom: 4px solid #FFCC33;
+}
+
+.navbar h1 { font-size: 1.4rem; }
+
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-links a {
+  color: #FFCC33;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: white; }
+
+/* Container */
+.container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Form */
+.form-wrapper {
+  background: white;
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.form-wrapper h2 { margin-bottom: 0.5rem; color: #006633; }
+.form-wrapper p { color: #666; margin-bottom: 1.5rem; }
+
+.survey-form fieldset {
+  border: 1px solid #c8e6c9;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.survey-form legend {
+  font-weight: 600;
+  color: #006633;
+  padding: 0 0.5rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 160px;
+  margin-bottom: 0.75rem;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #444;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #006633;
+  box-shadow: 0 0 0 2px rgba(0,102,51,0.15);
+}
+
+/* Checkbox / Radio */
+.checkbox-group, .radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.checkbox-label, .radio-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: #f2f9f5;
+  padding: 0.4rem 0.75rem;
+  border-radius: 20px;
+  border: 1px solid #c8e6c9;
+  transition: background 0.15s;
+}
+
+.checkbox-label:hover, .radio-label:hover { background: #FFCC33; }
+
+/* Buttons */
+.btn {
+  padding: 0.55rem 1.25rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary { background: #006633; color: white; }
+.btn-secondary { background: #FFCC33; color: #006633; }
+.btn-danger { background: #dc3545; color: white; }
+.btn-large { padding: 0.75rem 2rem; font-size: 1rem; margin-top: 0.5rem; }
+
+.form-actions { display: flex; gap: 1rem; margin-top: 1rem; }
+
+/* Survey Cards */
+.list-wrapper h2 { margin-bottom: 1.25rem; color: #006633; }
+
+.survey-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.survey-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  background: #006633;
+  color: white;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #FFCC33;
+}
+
+.card-header h3 { font-size: 1rem; }
+
+.badge {
+  background: rgba(255,255,255,0.2);
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.card-body { padding: 1rem 1.1rem; flex: 1; }
+.card-body p { font-size: 0.875rem; margin-bottom: 0.4rem; color: #555; }
+.card-body strong { color: #333; }
+
+.card-actions {
+  padding: 0.75rem 1.1rem;
+  display: flex;
+  gap: 0.75rem;
+  border-top: 1px solid #eee;
+}
+
+/* Other */
+.success-box {
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.error-box {
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: #721c24;
+  margin-bottom: 1rem;
+}
+
+.loading, .empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: #888;
+}

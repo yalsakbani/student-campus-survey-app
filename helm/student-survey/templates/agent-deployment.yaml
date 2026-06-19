@@ -1,0 +1,42 @@
+# Yara Alsakbani - templates/agent-deployment.yaml
+# Kubernetes Deployment and Service for the LangGraph AI agent.
+# Exposes the agent on port 8002 via a LoadBalancer for external access.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: survey-agent
+spec:
+  replicas: {{ .Values.agent.replicas }}
+  selector:
+    matchLabels:
+      app: survey-agent
+  template:
+    metadata:
+      labels:
+        app: survey-agent
+    spec:
+      containers:
+        - name: survey-agent
+          image: "{{ .Values.agent.image.repository }}:{{ .Values.agent.image.tag }}"
+          imagePullPolicy: {{ .Values.agent.image.pullPolicy }}
+          ports:
+            - containerPort: 8002
+          env:
+            - name: ANTHROPIC_API_KEY
+              value: "{{ .Values.agent.env.anthropicApiKey }}"
+            - name: DATABASE_URL
+              value: "{{ .Values.agent.env.databaseUrl }}"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: survey-agent-svc
+spec:
+  selector:
+    app: survey-agent
+  ports:
+    - protocol: TCP
+      port: 8002
+      targetPort: 8002
+  type: {{ .Values.agent.service.type }}

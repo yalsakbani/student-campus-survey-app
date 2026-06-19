@@ -1,0 +1,9 @@
+langgraph
+langchain-anthropic
+anthropic
+fastapi
+uvicorn
+python-dotenv
+httpx
+sqlmodel
+pymysql

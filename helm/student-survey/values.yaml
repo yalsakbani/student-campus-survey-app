@@ -1,0 +1,40 @@
+# Yara Alsakbani - values.yaml
+# Default configuration values for the student-survey Helm chart.
+
+backend:
+  image:
+    repository: yalsakba/survey-backend
+    tag: latest
+    pullPolicy: Always
+  replicas: 1
+  service:
+    type: LoadBalancer
+    port: 8000
+  env:
+    databaseUrl: "mysql+pymysql://admin:Sunnydaysong13*@student-survey-db.cr6822m8oyot.us-east-2.rds.amazonaws.com:3306/surveydb"
+
+agent:
+  image:
+    repository: yalsakba/survey-agent
+    tag: latest
+    pullPolicy: Always
+  replicas: 1
+  service:
+    type: LoadBalancer
+    port: 8002
+  env:
+    anthropicApiKey: "MY_ANTHROPIC_API_KEY_PLACEHOLDER"
+    databaseUrl: "mysql+pymysql://admin:MY_DB_PASSWORD_PLACEHOLDER@student-survey-db.cr6822m8oyot.us-east-2.rds.amazonaws.com:3306/surveydb"
+
+frontend:
+  image:
+    repository: yalsakba/survey-frontend
+    tag: latest
+    pullPolicy: Always
+  replicas: 1
+  service:
+    type: LoadBalancer
+    port: 80
+  env:
+    apiUrl: ""
+    agentUrl: ""
